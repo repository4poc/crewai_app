@@ -1,0 +1,47 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Git
+.git/
+
+# IDE
+.vscode/
+.idea/
+
+# Gradio
+.gradio/
+
+# Environment variables
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+.cache/
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated data
+outputs/

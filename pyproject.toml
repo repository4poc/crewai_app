@@ -1,0 +1,19 @@
+[project]
+name = "crewai-app"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "crewai",
+    "gradio>=6.33.0",
+    "python-dotenv",
+    "huggingface_hub",
+    "fastmcp"
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "crewai_app"
+module-root = "src"

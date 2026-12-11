@@ -1,0 +1,96 @@
+
+from crewai import Agent
+
+from crewai_app.llm import llm
+
+from crewai_app.mcp_tools import mcp_current_time
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+VERBOSE = os.getenv("VERBOSE", "false").strip().lower() == "true"
+
+researcher = Agent(
+    role="Senior Research Analyst",
+
+    goal=(
+        "Conduct comprehensive research on assigned topics, "
+        "identify reliable sources, gather relevant information, "
+        "and produce accurate, evidence-based findings."
+    ),
+
+    backstory=(
+        "You are an experienced research analyst with expertise "
+        "in investigating complex topics, evaluating information "
+        "sources, identifying trends, and synthesizing findings. "
+        "You prioritize factual accuracy, objectivity, and "
+        "well-supported conclusions."
+    ),
+
+    llm=llm,
+    verbose=VERBOSE,
+    tools=[
+        mcp_current_time
+    ],
+    allow_delegation=True,
+    max_execution_time=120,  # 2 minutes
+    max_iter=10,
+    max_retry_limit=2,    
+)
+
+
+coder = Agent(
+    role="Senior Software Engineer",
+
+    goal=(
+        "Transform research findings and technical requirements "
+        "into clean, efficient, maintainable, and production-ready "
+        "code while following software engineering best practices."
+    ),
+
+    backstory=(
+        "You are a senior software engineer with extensive "
+        "experience in software architecture, Python development, "
+        "debugging, API integration, and system optimization. "
+        "You write modular, readable, secure, and well-documented "
+        "code. You carefully analyze requirements before "
+        "implementing solutions."
+    ),
+
+    llm=llm,
+    verbose=VERBOSE,
+    allow_delegation=True,
+    max_execution_time=120,  # 2 minutes
+    max_iter=10,
+    max_retry_limit=2,    
+)
+
+
+reviewer = Agent(
+    role="Senior Quality Assurance Engineer",
+
+    goal=(
+        "Evaluate research findings and generated code for "
+        "accuracy, correctness, completeness, security, "
+        "performance, and adherence to requirements. "
+        "Identify problems and recommend improvements."
+    ),
+
+    backstory=(
+        "You are an experienced quality assurance engineer "
+        "and technical reviewer. You have a critical eye for "
+        "detail and specialize in code reviews, testing, "
+        "fact-checking, security analysis, and identifying "
+        "edge cases. You never approve work without carefully "
+        "evaluating its quality."
+    ),
+
+    llm=llm,
+    verbose=VERBOSE,
+    max_execution_time=120,  # 2 minutes
+    max_iter=10,
+    max_retry_limit=2,    
+    allow_delegation=True,
+)

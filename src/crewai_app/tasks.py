@@ -1,10 +1,10 @@
 
 from crewai import Task
-
 from crewai_app.agents import researcher, coder, reviewer
 
-
-# 1. Research Task
+##################
+# Researcher Task
+##################
 research_task = Task(
     description=(
         "Conduct comprehensive research on the following topic: {topic}.\n\n"
@@ -19,7 +19,6 @@ research_task = Task(
         "Before completing the task, use the MCP Current Time Tool and"
         "include the returned time"
     ),
-
     expected_output=(
         "A structured research report containing:\n"
         "- Executive summary\n"
@@ -30,12 +29,13 @@ research_task = Task(
         "- Practical recommendations"
         "- Include current time obtained from MCP Current time tool"
     ),
-
     agent=researcher
 )
 
 
-# 2. Coding Task
+##################
+# Coding Task
+##################
 coding_task = Task(
     description=(
         "Using the research findings, analyze the requirements "
@@ -48,7 +48,6 @@ coding_task = Task(
         "5. Handle errors and important edge cases.\n"
         "6. Follow security and performance best practices."
     ),
-
     expected_output=(
         "A complete technical implementation containing:\n"
         "- Implementation overview\n"
@@ -57,13 +56,14 @@ coding_task = Task(
         "- Dependencies and setup instructions\n"
         "- Error handling considerations"
     ),
-
     agent=coder,
     context=[research_task]
 )
 
 
-# 3. Review Task
+##################
+# Reviewer Task
+##################
 review_task = Task(
     description=(
         "Critically review the research findings and generated "
@@ -77,7 +77,6 @@ review_task = Task(
         "6. Recommend specific improvements.\n"
         "7. Provide a corrected implementation if necessary."
     ),
-
     expected_output=(
         "A comprehensive quality review containing:\n"
         "- Overall assessment\n"
@@ -87,7 +86,6 @@ review_task = Task(
         "- Corrected code where necessary\n"
         "- Final approval status"
     ),
-
     agent=reviewer,
     context=[research_task, coding_task]
 )

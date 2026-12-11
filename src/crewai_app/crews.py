@@ -1,10 +1,9 @@
 
 import os
 import secrets
-
-from crewai import Crew, Process
 from dotenv import load_dotenv
 
+from crewai import Crew, Process
 from crewai_app.llm import manager_llm
 from crewai_app.agents import researcher, coder, reviewer
 from crewai_app.tasks import research_task, coding_task, review_task
@@ -17,22 +16,21 @@ VERBOSE = os.getenv(
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
-
+##################
+# Crew
+##################
 agents_crew = Crew(
     agents=[
         researcher,
         coder,
         reviewer
     ],
-
     tasks=[
         research_task,
         coding_task,
         review_task
     ],
-
     process=Process.sequential,
-
     verbose=VERBOSE,
 )
 
@@ -41,7 +39,6 @@ def run_crew(topic: str, user_secret_key: str = None):
     """
     Authenticate the user before executing the CrewAI workflow.
     """
-
     # 1. Check if the user provided a key
     if not user_secret_key or not user_secret_key.strip():
         return "Sorry, you need a secret key to use this agent."
@@ -69,5 +66,4 @@ def run_crew(topic: str, user_secret_key: str = None):
             "topic": topic
         }
     )
-
     return result

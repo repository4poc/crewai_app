@@ -1,5 +1,6 @@
-gradio
-huggingface_hub
 crewai
 python-dotenv
 fastmcp
+
+gradio
+huggingface_hub

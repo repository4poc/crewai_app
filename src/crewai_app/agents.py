@@ -13,11 +13,6 @@ VERBOSE = os.getenv("VERBOSE", "false").strip().lower() == "true"
 ##################
 researcher = Agent(
     role="Senior Research Analyst",
-    goal=(
-        "Conduct comprehensive research on assigned topics, "
-        "identify reliable sources, gather relevant information, "
-        "and produce accurate, evidence-based findings."
-    ),
     backstory=(
         "You are an experienced research analyst with expertise "
         "in investigating complex topics, evaluating information "
@@ -25,6 +20,11 @@ researcher = Agent(
         "You prioritize factual accuracy, objectivity, and "
         "well-supported conclusions."
     ),
+    goal=(
+        "Conduct comprehensive research on assigned topics, "
+        "identify reliable sources, gather relevant information, "
+        "and produce accurate, evidence-based findings."
+    ),    
     llm=llm,
     verbose=VERBOSE,
     tools=[
@@ -41,11 +41,6 @@ researcher = Agent(
 ##################
 coder = Agent(
     role="Senior Software Engineer",
-    goal=(
-        "Transform research findings and technical requirements "
-        "into clean, efficient, maintainable, and production-ready "
-        "code while following software engineering best practices."
-    ),
     backstory=(
         "You are a senior software engineer with extensive "
         "experience in software architecture, Python development, "
@@ -54,6 +49,11 @@ coder = Agent(
         "code. You carefully analyze requirements before "
         "implementing solutions."
     ),
+    goal=(
+        "Transform research findings and technical requirements "
+        "into clean, efficient, maintainable, and production-ready "
+        "code while following software engineering best practices."
+    ),    
     llm=llm,
     verbose=VERBOSE,
     allow_delegation=True,
@@ -67,12 +67,6 @@ coder = Agent(
 ##################
 reviewer = Agent(
     role="Senior Quality Assurance Engineer",
-    goal=(
-        "Evaluate research findings and generated code for "
-        "accuracy, correctness, completeness, security, "
-        "performance, and adherence to requirements. "
-        "Identify problems and recommend improvements."
-    ),
     backstory=(
         "You are an experienced quality assurance engineer "
         "and technical reviewer. You have a critical eye for "
@@ -81,6 +75,12 @@ reviewer = Agent(
         "edge cases. You never approve work without carefully "
         "evaluating its quality."
     ),
+    goal=(
+        "Evaluate research findings and generated code for "
+        "accuracy, correctness, completeness, security, "
+        "performance, and adherence to requirements. "
+        "Identify problems and recommend improvements."
+    ),    
     llm=llm,
     verbose=VERBOSE,
     max_execution_time=120,  # 2 minutes

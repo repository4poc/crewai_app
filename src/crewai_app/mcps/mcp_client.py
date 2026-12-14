@@ -20,7 +20,6 @@ async def disconnect(client):
         None
     )
 
-
 async def discover_tools(client):
     """
     Retrieve all tools from the server.

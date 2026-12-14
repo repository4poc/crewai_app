@@ -32,6 +32,7 @@ agents_crew = Crew(
     ],
     process=Process.sequential,
     verbose=VERBOSE,
+    # manager_llm= manager_llm
 )
 
 

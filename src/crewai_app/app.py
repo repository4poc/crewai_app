@@ -31,7 +31,6 @@ logger = logging.getLogger(__name__)
 # --------------------------------------------------
 # Chat Function
 # --------------------------------------------------
-
 async def appInit(message, history, secret_key, thread_id):
     if not message or not message.strip():
         return "Please enter a research topic."

@@ -6,7 +6,7 @@ from crewai_app.agents import researcher, coder, reviewer
 # Researcher Task
 ##################
 research_task = Task(
-    description=(
+    description=(   ## What is the task
         "Conduct comprehensive research on the following topic: {topic}.\n\n"
         "Your responsibilities:\n"
         "1. Identify the most important developments and trends.\n"
@@ -19,7 +19,7 @@ research_task = Task(
         "Before completing the task, use the MCP Current Time Tool and"
         "include the returned time"
     ),
-    expected_output=(
+    expected_output=( ## What should be expected output
         "A structured research report containing:\n"
         "- Executive summary\n"
         "- Key findings\n"
@@ -29,7 +29,7 @@ research_task = Task(
         "- Practical recommendations"
         "- Include current time obtained from MCP Current time tool"
     ),
-    agent=researcher
+    agent=researcher ## Which agent will do this task
 )
 
 

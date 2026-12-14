@@ -2,7 +2,7 @@ import asyncio
 
 from crewai.tools import tool
 
-from crewai_app.mcp_client import (
+from crewai_app.mcps import (
     connect,
     execute_tool,
     disconnect

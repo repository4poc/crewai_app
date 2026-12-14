@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from crewai import Agent
 from crewai_app.llm import llm
-from crewai_app.mcp_client.mcp_tools import mcp_current_time
+from crewai_app.mcps.mcp_tools import mcp_current_time
 
 load_dotenv()
 
